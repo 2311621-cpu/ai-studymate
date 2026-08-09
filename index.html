@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI StudyMate - Trợ lý học tập</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;padding:32px 20px}
+.container{max-width:900px;margin:auto}
+h1{margin:0 0 8px;font-size:32px} header p{margin:0;opacity:.9}
+.card{background:white;border-radius:16px;padding:24px;margin:24px 0;box-shadow:0 8px 25px rgba(0,0,0,.08)}
+textarea{width:100%;min-height:150px;padding:14px;border:1px solid #d6dbe5;border-radius:10px;font-size:16px;resize:vertical}
+button{margin-top:12px;padding:12px 20px;border:0;border-radius:10px;background:#2563eb;color:white;font-size:16px;cursor:pointer}
+button:hover{opacity:.9}.result{display:none;line-height:1.6}.tag{display:inline-block;background:#eef2ff;color:#4338ca;padding:5px 9px;border-radius:20px;margin:3px;font-size:13px}
+.question{background:#f8fafc;border-left:4px solid #2563eb;padding:15px;margin:12px 0;border-radius:8px}
+.small{color:#667085;font-size:14px}
+footer{text-align:center;color:#667085;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="container">
+<h1>📚 AI StudyMate</h1>
+<p>Trợ lý học tập thông minh hỗ trợ tóm tắt, giải thích và ôn tập.</p>
+</div></header>
+
+<main class="container">
+<div class="card">
+<h2>Nhập bài học</h2>
+<p class="small">Hãy nhập một chủ đề hoặc nội dung bài học để trải nghiệm ứng dụng.</p>
+<textarea id="input" placeholder="Ví dụ: Hãy giúp tôi ôn tập bài Quang hợp ở thực vật..."></textarea>
+<button onclick="generate()">✨ Phân tích bằng AI</button>
+</div>
+
+<div class="card result" id="result">
+<h2>📖 Kết quả học tập</h2>
+<h3>Tóm tắt</h3>
+<p id="summary"></p>
+<h3>💡 Giải thích đơn giản</h3>
+<p id="explain"></p>
+<h3>🔑 Kiến thức cần nhớ</h3>
+<div id="tags"></div>
+<h3>📝 Câu hỏi ôn tập</h3>
+<div id="questions"></div>
+<p class="small"><b>Lưu ý:</b> Đây là bản demo giao diện. Để kết nối AI thật, cần tích hợp API của một mô hình AI.</p>
+</div>
+</main>
+<footer>AI StudyMate – Sản phẩm minh họa cho bài tập phát triển ứng dụng sáng tạo với AI.</footer>
+
+<script>
+function generate(){
+ const text=document.getElementById('input').value.trim();
+ if(!text){alert('Vui lòng nhập nội dung bài học.');return;}
+ const isQuang=text.toLowerCase().includes('quang hợp');
+ let summary, explain, tags, questions;
+ if(isQuang){
+  summary='Quang hợp là quá trình thực vật sử dụng năng lượng ánh sáng để tổng hợp chất hữu cơ từ CO₂ và nước. Quá trình này chủ yếu diễn ra ở lá và giải phóng O₂.';
+  explain='Có thể hiểu đơn giản: cây sử dụng ánh sáng Mặt Trời như một nguồn năng lượng để tự tạo “thức ăn” cho mình, đồng thời góp phần cung cấp oxygen cho môi trường.';
+  tags=['Ánh sáng','CO₂','Nước','Chất hữu cơ','O₂','Diệp lục'];
+  questions=[
+   'Quang hợp sử dụng nguồn năng lượng chủ yếu nào? A. Ánh sáng B. Âm thanh C. Gió D. Điện',
+   'Nguyên liệu quan trọng của quang hợp là gì? A. CO₂ và nước B. O₂ và muối C. Nitơ và O₂ D. Đường và O₂',
+   'Quang hợp có vai trò gì đối với môi trường? A. Tạo O₂ B. Tạo tiếng ồn C. Làm giảm ánh sáng D. Tạo rác thải'
+  ];
+ } else {
+  summary='AI phân tích nội dung bạn nhập và có thể tạo bản tóm tắt, giải thích khái niệm, từ khóa và câu hỏi ôn tập. Trong bản demo này, nội dung mẫu được minh họa để trình bày cách ứng dụng hoạt động.';
+  explain='Ứng dụng nhận nội dung từ học sinh, xử lý theo một prompt học tập được thiết kế sẵn, sau đó trả về kết quả theo từng phần để việc học dễ theo dõi hơn.';
+  tags=['Tóm tắt','Giải thích','Từ khóa','Trắc nghiệm','Ôn tập'];
+  questions=[
+   'Nội dung chính của bài học là gì? A. Khái niệm trung tâm B. Một chi tiết phụ C. Một ví dụ D. Không xác định',
+   'Cách học nào giúp kiểm tra mức độ hiểu bài? A. Làm câu hỏi ôn tập B. Chỉ đọc lại tiêu đề C. Không kiểm tra D. Chỉ học thuộc',
+   'Nếu chưa hiểu một khái niệm, nên làm gì? A. Yêu cầu AI giải thích đơn giản hơn B. Bỏ qua C. Đoán đáp án D. Không cần học'
+  ];
+ }
+ document.getElementById('summary').textContent=summary;
+ document.getElementById('explain').textContent=explain;
+ document.getElementById('tags').innerHTML=tags.map(x=>`<span class="tag">${x}</span>`).join('');
+ document.getElementById('questions').innerHTML=questions.map((q,i)=>`<div class="question"><b>Câu ${i+1}.</b> ${q}</div>`).join('');
+ document.getElementById('result').style.display='block';
+}
+</script>
+</body>
+</html>
